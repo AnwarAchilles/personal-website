@@ -1,0 +1,909 @@
+<!-- background: a quiet grid and one soft light (index.css #background) -->
+<div id="background"></div>
+
+<!-- toasts: floating notes, top right (function toast) -->
+<div id="toasts" aria-live="polite"></div>
+
+
+<!-- PAGES · the public side: /, /profile, /skill, /follow, /news, /stack, /project, /login
+     <exura-pages> only loads its modules, each module routes itself -->
+<exura-pages>
+
+  <!-- PagesHomeNav: fixed on top; on a phone the page links float at the bottom -->
+  <exura-home-nav>
+    <nav class="topbar">
+      <div class="shell topbar-inner" flex="j:between a:middle">
+        <a class="brand" href="/" aria-label="Anwar Achilles, home">
+          <!-- <span class="brand-mark">A</span> -->
+          <img class="brand-mark" src="/favicon.ico" alt="icon">
+          <span class="brand-name">Anwar Achilles</span>
+        </a>
+
+        <div class="topbar-links" flex="a:middle">
+          <a href="/" class="{{home}}"><i class="bx bx-home-alt glyph"></i><span>Home</span></a>
+          <a href="/profile" class="{{profile}}"><i class="bx bx-user glyph"></i><span>Profile</span></a>
+          <a href="/skill" class="{{skill}}"><i class="bx bx-code-alt glyph"></i><span>Skill</span></a>
+          <a href="/follow" class="{{follow}}"><i class="bx bx-share-alt glyph"></i><span>Follow</span></a>
+          <a href="/news" class="{{news}}"><i class="bx bx-news glyph"></i><span>News</span></a>
+        </div>
+
+        <div class="topbar-end" flex="a:middle">
+          <a class="topbar-icon {{soon}}" href="/project" title="Project" aria-label="Project"><i class="bx bx-rocket"></i></a>
+          <div size="ps:2"><a class="topbar-cta {{login}}" href="{{account}}">{{accountLabel}} <i class="bx bx-right-arrow-alt arrow"></i></a></div>
+        </div>
+      </div>
+    </nav>
+  </exura-home-nav>
+
+  <footer class="site-footer">
+    <div class="shell" flex="j:between a:middle">
+      <span size="p:2">© <span id="year"></span> Anwar Achilles</span>
+      <span size="p:2" class="dim mono loaded" title="from the request to the end of the load event"><i class="bx bx-timer"></i> <span id="loaded">…</span>ms</span>
+      <span size="p:2" class="dim"><i class="bx bx-map"></i> Jakarta, Indonesia</span>
+    </div>
+  </footer>
+
+  <!-- PagesHome · /   welcome (Neon · bio) -->
+  <exura-home>
+    <section id="home" class="shell" flex="d:column j:center a:middle" text="center">
+      <div size="p:2">
+        <span class="eyebrow"><i class="dot"></i>{{profession}}</span>
+      </div>
+      <h1>Welcome<span class="accent">.</span></h1>
+      <div size="p:2">
+        <p class="lead">{{greeting}}</p>
+      </div>
+      <div flex="j:center wrap" size="p:1">
+        <div size="p:1"><a button="light" href="/profile">View profile <i class="bx bx-right-arrow-alt arrow"></i></a></div>
+        <div size="p:1"><a button="none" class="ghost" href="/stack"><i class="bx bx-layer"></i>&nbsp; How this site is built</a></div>
+      </div>
+    </section>
+  </exura-home>
+
+  <!-- PagesProfile · /profile   bio & career (Neon · bio, career) -->
+  <exura-profile>
+    <section id="profile" class="shell">
+      <header class="page-head" size="p:2">
+        <span class="eyebrow">Profile</span>
+        <h2>{{alias}}</h2>
+        <p class="lead">{{profession}}</p>
+      </header>
+
+      <div flex="d:column" md:flex="d:row a:start">
+        <!-- bio: stays in view beside the career on a wide screen -->
+        <div class="profile-side" size="w:full p:2" md:size="w:1/3">
+          <article class="panel" size="p:3">
+            <!-- <div size="pb:2" text="center">
+              <img class="portrait" src="/assets/profile.png" alt="{{alias}}">
+            </div> -->
+            <span class="label">Bio</span>
+            <ul class="facts" size="mt:1">{{{facts}}}</ul>
+          </article>
+        </div>
+
+        <!-- career, newest first, as a timeline -->
+        <div size="w:full p:2" md:size="w:expand">
+          <span class="label">Career · {{years}}</span>
+          <div class="timeline" size="mt:2">{{{career}}}</div>
+        </div>
+      </div>
+    </section>
+  </exura-profile>
+
+  <!-- PagesSkill · /skill   the items of category skill (Neon · item) -->
+  <exura-skill>
+    <section id="skill" class="shell">
+      <header class="page-head" size="p:2">
+        <span class="eyebrow">Skill</span>
+        <h2>Tools &amp; Technologies</h2>
+        <p class="lead">{{summary}}</p>
+      </header>
+
+      <div flex="wrap" size="p:1">{{{skills}}}</div>
+    </section>
+  </exura-skill>
+
+  <!-- PagesFollow · /follow   the items of category follow, each opens its link (Neon · item) -->
+  <exura-follow>
+    <section id="follow" class="shell">
+      <header class="page-head" size="p:2">
+        <span class="eyebrow">Follow</span>
+        <h2>Find me online</h2>
+        <p class="lead">{{summary}}</p>
+      </header>
+
+      <div flex="wrap" size="p:1">{{{follows}}}</div>
+    </section>
+  </exura-follow>
+
+  <!-- PagesNews · /news   the articles of dev.to/anwarachilles, 8 a page (dev.to API, kept in sessionStorage) -->
+  <exura-news>
+    <section id="news" class="shell">
+      <header class="page-head" size="p:2">
+        <span class="eyebrow">News</span>
+        <h2>Latest writing</h2>
+        <p class="lead">{{summary}}</p>
+      </header>
+
+      <div flex="wrap" size="p:1">{{{articles}}}</div>
+
+      <nav class="pager" flex="j:center a:middle" size="p:2" aria-label="Pages">
+        <div size="p:1"><button type="button" button="none" class="ghost" onclick="PagesNews.go(-1)" {{prev}}><i class="bx bx-left-arrow-alt"></i> Prev</button></div>
+        <div size="px:2"><span class="label">Page {{page}}</span></div>
+        <div size="p:1"><button type="button" button="none" class="ghost" onclick="PagesNews.go(1)" {{next}}>Next <i class="bx bx-right-arrow-alt"></i></button></div>
+      </nav>
+    </section>
+  </exura-news>
+
+  <!-- PagesStack · /stack   how this site is built: DEVNEET, Rune, Exura, Reliquary, Vercel, Neon
+       plain HTML, no data to fetch: what a crawler reads is what a visitor reads -->
+  <exura-stack>
+    <article id="stack" class="shell">
+      <header class="page-head stack-hero" size="p:2">
+        <span class="eyebrow">Behind the site</span>
+        <h2>How this site is built</h2>
+        <p class="lead">Forged with {{{RUNE_LOGO}}} Rune, shaped with {{{EXURA_LOGO}}} Exura, shipped on {{{VERCEL_LOGO}}} Vercel, remembered by {{{NEON_LOGO}}} Neon. Every piece below is open source from DEVNEET, except the cloud it runs on.</p>
+        <nav class="stack-toc" flex="wrap" size="pt:2" aria-label="Sections">
+          <div size="p:1"><a href="#stack-devneet">DEVNEET</a></div>
+          <div size="p:1"><a href="#stack-map">Structure</a></div>
+          <div size="p:1"><a href="#stack-rune">Rune</a></div>
+          <div size="p:1"><a href="#stack-reliquary">Reliquary</a></div>
+          <div size="p:1"><a href="#stack-exura">Exura</a></div>
+          <div size="p:1"><a href="#stack-balance">Rune × Exura</a></div>
+          <div size="p:1"><a href="#stack-vercel">Vercel</a></div>
+          <div size="p:1"><a href="#stack-neon">Neon</a></div>
+          <div size="p:1"><a href="#stack-routing">Routing &amp; SEO</a></div>
+          <div size="p:1"><a href="#stack-data">Data</a></div>
+          <div size="p:1"><a href="#stack-ai">AI</a></div>
+        </nav>
+      </header>
+
+      <!-- 01 · DEVNEET -->
+      <section id="stack-devneet" class="stack-section" size="p:2">
+        <div class="panel stack-org" flex="d:column" md:flex="d:row a:middle" size="p:4">
+          <div size="pb:3" md:size="pb:0 pe:4">
+            {{{DEVNEET_LOGO}}}
+          </div>
+          <div md:size="w:expand">
+            <span class="label">01 · The maker</span>
+            <h3>DEVNEET</h3>
+            <p>An open source community from Indonesia, started by Anwar Achilles. It holds the whole family this site is made of: <strong>Rune</strong> (a lore-driven concept beneath PHP), the <strong>Exura series</strong> (CSS, JavaScript and PHP, super light), <strong>rune-apps</strong> (example apps, from simple to the beyond) and <strong>Reliquary</strong> (the package manager of relics).</p>
+            <div size="pt:2"><a button="none" class="ghost" href="https://github.com/devneet-id" target="_blank" rel="noopener"><i class="bx bxl-github"></i>&nbsp; github.com/devneet-id <i class="bx bx-link-external arrow"></i></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · STRUCTURE -->
+      <section id="stack-map" class="stack-section" size="p:2">
+        <span class="label">02 · The structure</span>
+        <h3>Written in <code>src/</code>, bundled into two files</h3>
+        <p class="stack-text">Everything is written by hand in a few files in <code>src/</code>. A runite turns them into exactly two: one static page for the browser and one PHP function for the API. Nothing else is deployed.</p>
+        <pre class="stack-tree panel"><code>profile3/                   <span>the project anwarachilles</span>
+├── cast                    <span>runite · build · serve · watch · start · store · password</span>
+├── exura                   <span>runite · install / remove the Exura series from the CDN</span>
+├── vercel                  <span>runite · link · push · data · env (the Vercel CLI)</span>
+├── vercel.json             <span>output public/, the routes, the PHP runtime</span>
+├── router.php              <span>vercel.json, locally (php cast serve)</span>
+├── src/                    <span>written by hand</span>
+│   ├── index.head.html     <span>&lt;head&gt;: meta, fonts</span>
+│   ├── index.html          <span>&lt;body&gt;: every &lt;exura-*&gt; template</span>
+│   ├── index.css           <span>&lt;style&gt;: tokens and layout over ExuraCSS</span>
+│   ├── index.js            <span>&lt;script&gt;: function → class → DOMContentLoaded</span>
+│   ├── index.php           <span>the API: login, bio, career, item, schema, ai</span>
+│   └── exura/              <span>exura.css · exura.js · exura.php</span>
+├── public/                 <span>made by cast</span>
+│   └── index.html          <span>head + exura + src, one file</span>
+└── api/                    <span>made by cast</span>
+    └── index.php           <span>exura.php + src/index.php, one function</span></code></pre>
+      </section>
+
+      <!-- 03 · RUNE -->
+      <section id="stack-rune" class="stack-section" size="p:2">
+        <span class="label">03 · Rune</span>
+        <h3>A concept beneath PHP, carved into runites</h3>
+        <p class="stack-text">Rune is not a framework that dictates the work: it responds to it. It is a lore-driven, modular concept beneath PHP, where every rune follows one paradigm, <em>Ether · Essence · Entity · Manifest · Phantasm</em>. An app carved with runes is a <strong>runite</strong>. This site carries three of them, each a single PHP file run from the terminal.</p>
+        <div flex="d:column" md:flex="d:row">
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <code class="stack-cmd">php cast build</code>
+            <p size="pt:2"><strong>Crafter</strong> bundles the shards of <code>src/</code> into <code>public/index.html</code> and <code>api/index.php</code>; <strong>Keeper</strong> stores them; <strong>Specter</strong> runs <code>serve</code> and <code>watch</code> beside the flow.</p>
+          </div></div>
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <code class="stack-cmd">php exura setup</code>
+            <p size="pt:2">Fetches ExuraCSS, ExuraJS and ExuraPHP of a chosen tag into <code>src/exura/</code>, so the build bundles them in. No package manager on the page, no node_modules.</p>
+          </div></div>
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <code class="stack-cmd">php vercel push</code>
+            <p size="pt:2">Speaks to the Vercel CLI: <code>link</code>, <code>push</code>, <code>data</code> (the database URL) and <code>env</code> (the env, pulled into <code>.env</code>).</p>
+          </div></div>
+        </div>
+        <p class="stack-note" size="pt:2">The origin runes used here: Aether, Chanter, Cipher, Crafter, Forger, Keeper, Specter, Weaver, Whisper.</p>
+      </section>
+
+      <!-- 04 · RELIQUARY -->
+      <section id="stack-reliquary" class="stack-section" size="p:2">
+        <div class="panel" size="p:4">
+          <span class="label">04 · Reliquary</span>
+          <h3>It started as a relic: build-vercel-app</h3>
+          <p class="stack-text">Reliquary is the Relic Package Manager of Rune: a registry (<code>relic.json</code>, <code>nexus.json</code>) of runites that anyone can pull. This site began from one of them, <strong>build-vercel-app</strong> from rune-apps: a static page in <code>public/</code>, an ExuraPHP API in <code>api/</code>, a <code>router.php</code> that mirrors <code>vercel.json</code>, and the <code>vercel</code> runite. On top of that template came the pages, the dashboard, Neon and the AI.</p>
+          <div flex="wrap" size="pt:2">
+            <div size="p:1"><a button="none" class="ghost" href="https://github.com/devneet-id/build-vercel-app" target="_blank" rel="noopener">build-vercel-app <i class="bx bx-link-external arrow"></i></a></div>
+            <div size="p:1"><a button="none" class="ghost" href="https://github.com/devneet-id/reliquary" target="_blank" rel="noopener">Reliquary <i class="bx bx-link-external arrow"></i></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · EXURA -->
+      <section id="stack-exura" class="stack-section" size="p:2">
+        <span class="label">05 · The Exura series</span>
+        <h3>Three light pieces, one focus each</h3>
+        <p class="stack-text">Exura mirrors what modern frameworks give, CSS, JavaScript and PHP, while staying super light. Each piece is judged by its own focus.</p>
+        <div flex="d:column" xl:flex="d:row">
+          <div size="p:1" xl:size="w:expand"><div class="panel" size="p:3 h:full">
+            <span class="tag skill">ExuraCSS</span>
+            <h4>Style as attributes</h4>
+            <p>Layout is written as meaning: <code>flex="j:between a:middle"</code>, <code>size="p:2"</code>, <code>md:size="w:1/3"</code>. Dark mode is one attribute, <code>&lt;body dark&gt;</code>, and the colors balance themselves. This site adds its own tokens on top, and spaces blocks with padded wrappers, never gap.</p>
+          </div></div>
+          <div size="p:1" xl:size="w:expand"><div class="panel" size="p:3 h:full">
+            <span class="tag skill">ExuraJS</span>
+            <h4>A module is a tag</h4>
+            <p>Every <code>&lt;exura-*&gt;</code> in the HTML is one class. <code>Exura.module(PagesNews)</code> gives it <code>dom</code>, <code>state</code>, <code>effect</code>, <code>render</code> and <code>router</code>; <code>static async start()</code> wakes it, and it routes itself. The templates stay in the HTML, not in strings of JavaScript.</p>
+          </div></div>
+          <div size="p:1" xl:size="w:expand"><div class="panel" size="p:3 h:full">
+            <span class="tag skill">ExuraPHP</span>
+            <h4>A route is a function</h4>
+            <p><code>Exura::module('GET', 'career', fn)</code>: one route, one function, one JSON answer. The folder <code>api/</code> drops off by itself, and anything unknown falls back to a 404 in JSON.</p>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- 06 · RUNE × EXURA -->
+      <section id="stack-balance" class="stack-section" size="p:2">
+        <span class="label">06 · Rune × Exura</span>
+        <h3>Each works where the other does not</h3>
+        <p class="stack-text">Rune lives before the deploy, in the terminal; Exura lives after it, in the browser and the function. Neither dictates the other, and that balance keeps the site small.</p>
+        <div class="stack-balance" flex="d:column" md:flex="d:row">
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <span class="label">Before · the terminal</span>
+            <h4>Rune shapes the files</h4>
+            <ul class="stack-list">
+              <li>bundles <code>src/</code> into one page and one function</li>
+              <li>serves locally exactly like Vercel (<code>router.php</code>)</li>
+              <li>rebuilds on every change (<code>watch</code>)</li>
+              <li>keeps the password hash (<code>php cast password</code>)</li>
+              <li>ships to Vercel (<code>php vercel push</code>)</li>
+            </ul>
+          </div></div>
+          <div class="stack-bridge" flex="j:center a:middle" size="p:1"><i class="bx bx-transfer-alt"></i></div>
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <span class="label">After · the visit</span>
+            <h4>Exura runs the site</h4>
+            <ul class="stack-list">
+              <li>ExuraCSS lays out every page</li>
+              <li>ExuraJS wakes the module of the path</li>
+              <li>ExuraPHP answers <code>/api/*</code> as JSON</li>
+              <li>the dashboard writes through the same API</li>
+              <li>no framework runtime, no build step in the browser</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- 07 · VERCEL -->
+      <section id="stack-vercel" class="stack-section" size="p:2">
+        <span class="label">07 · Vercel</span>
+        <h3>A static page and one PHP function</h3>
+        <p class="stack-text">Vercel serves <code>public/</code> as files and runs <code>api/index.php</code> with the community runtime <code>vercel-php</code>. The routes are three lines, and the same file drives the local server.</p>
+        <pre class="stack-tree panel"><code>{
+  "outputDirectory": "public",
+  "functions": { "api/*.php": { "runtime": "vercel-php@0.7.4", "includeFiles": "api/*.txt" } },
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.php" },                 <span>every API call: one function</span>
+    { "src": "/(profile|skill|…|dashboard)(/.*)?", "dest": "/index.html" }, <span>every page: one file</span>
+    { "src": "/(.*)", "dest": "/$1" }                                 <span>assets as they are</span>
+  ]
+}</code></pre>
+        <p class="stack-note" size="pt:2">Secrets never sit in the code: <code>DATABASE_URL</code>, the key of the assistant and the hash of the login password, <code>ADMIN_PASSWORD_HASH</code>, are envs of Vercel, and a local <code>.env</code> that is never committed nor deployed.</p>
+      </section>
+
+      <!-- 08 · NEON -->
+      <section id="stack-neon" class="stack-section" size="p:2">
+        <div class="panel" flex="d:column" md:flex="d:row" size="p:4">
+          <div size="pb:3" md:size="w:expand pb:0 pe:4">
+            <span class="label">08 · Neon</span>
+            <h3>The memory: serverless Postgres</h3>
+            <p class="stack-text">The filesystem of a Vercel function is read-only, so the content lives in Neon. The API speaks to it with PDO, and the schema heals itself: when Postgres says a table or a column is missing, the API creates it once and runs the query again. No migration step, no check before every query.</p>
+          </div>
+          <div md:size="w:1/3">
+            <ul class="stack-tables">
+              <li><code>bio</code><span>one row: name, alias, profession, domicile, birth</span></li>
+              <li><code>career</code><span>title, company, months, duties, skills as ids</span></li>
+              <li><code>item</code><span>skill or follow: name, link, icon</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 · ROUTING & SEO -->
+      <section id="stack-routing" class="stack-section" size="p:2">
+        <span class="label">09 · Routing &amp; SEO</span>
+        <h3>Every link is a real page load</h3>
+        <p class="stack-text">There is no client router here. A link is a plain <code>&lt;a href="/profile"&gt;</code>: the browser asks the server, Vercel answers the page with a <code>200</code>, and on arrival every module checks the path. The one that matches renders itself; the others stay empty.</p>
+        <div flex="d:column" md:flex="d:row">
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <i class="bx bx-link stack-icon"></i>
+            <h4>Real URLs</h4>
+            <p>No <code>#/</code> and no history tricks: every address can be shared, bookmarked and opened cold. Back and forward are the browser's own.</p>
+          </div></div>
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <i class="bx bx-search-alt stack-icon"></i>
+            <h4>Friendly to crawlers</h4>
+            <p>Each page answers as a document, with a canonical, Open Graph and a schema.org <em>Person</em> in the head. Search engines that run JavaScript see the page as visitors do.</p>
+          </div></div>
+          <div size="p:1" md:size="w:expand"><div class="panel" size="p:3 h:full">
+            <i class="bx bx-refresh stack-icon"></i>
+            <h4>A fresh start each time</h4>
+            <p>A reload clears what the last page left in memory: no stale state, no listeners piling up. What carries over is chosen on purpose, in sessionStorage.</p>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- 10 · DATA -->
+      <section id="stack-data" class="stack-section" size="p:2">
+        <span class="label">10 · Data</span>
+        <h3>Asked once per tab, then remembered</h3>
+        <p class="stack-text">Because every link reloads, the site would ask the API again and again. It does not: one small function, <code>kept(key, load)</code>, reads a copy from sessionStorage when there is one, and only otherwise loads and keeps it. Rendering is just as careful: a module re-renders only when the state it shows changes, and a ticking clock patches its own text instead.</p>
+        <div class="table-responsive panel" size="mt:2">
+          <table>
+            <thead><tr><th>Kept as</th><th>Comes from</th><th>Used by</th></tr></thead>
+            <tbody>
+              <tr><td><code>anwarachilles.data.bio</code></td><td><code>GET /api/bio</code></td><td>Welcome, Profile</td></tr>
+              <tr><td><code>anwarachilles.data.career</code></td><td><code>GET /api/career</code></td><td>Profile, Skill</td></tr>
+              <tr><td><code>anwarachilles.data.item?category=…</code></td><td><code>GET /api/item</code></td><td>Skill, Follow</td></tr>
+              <tr><td><code>anwarachilles.devto.8.{page}</code></td><td>dev.to API</td><td>News, one entry per page</td></tr>
+              <tr><td><code>anwarachilles.boxicons</code></td><td>Boxicons on jsDelivr</td><td>every icon</td></tr>
+              <tr><td><code>anwarachilles.chat</code></td><td>the conversation</td><td>Ask AI</td></tr>
+              <tr><td><code>anwarachilles.session</code></td><td><code>POST /api/login</code></td><td>the dashboard, two hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="stack-note" size="pt:2">A save in the dashboard forgets the kept content, so the next page shows the change. The dashboard itself always asks the API, and sessionStorage ends with the tab.</p>
+      </section>
+
+      <!-- 11 · AI -->
+      <section id="stack-ai" class="stack-section" size="p:2">
+        <div class="panel" size="p:4">
+          <span class="label">11 · Ask AI</span>
+          <h3>An assistant that reads the same data</h3>
+          <p class="stack-text">The sparkle at the bottom right asks <code>POST /api/ai</code>. ExuraPHP adds the character of the assistant and the facts from Neon (bio, career, skills, links) to the question, and sends it to the language model behind the assistant. The key stays on the server; the conversation stays in the tab.</p>
+        </div>
+      </section>
+
+      <footer class="stack-end" text="center" size="p:2">
+        <p class="lead">Small pieces, each doing one thing, made by one community.</p>
+        <div flex="j:center wrap" size="pt:2">
+          <div size="p:1"><a button="light" href="https://github.com/devneet-id" target="_blank" rel="noopener">Explore DEVNEET <i class="bx bx-link-external arrow"></i></a></div>
+          <div size="p:1"><a button="none" class="ghost" href="/profile">Meet the maker</a></div>
+        </div>
+      </footer>
+    </article>
+  </exura-stack>
+
+  <!-- PagesProject · /project   every new project lands here first, some can already be tried -->
+  <exura-project>
+    <section id="project" class="shell">
+      <header class="page-head" size="p:2">
+        <span class="eyebrow"><i class="dot"></i>Project</span>
+        <h2>What I am building</h2>
+        <p class="lead">New projects land here first, long before they are done. Some can already be tried.</p>
+      </header>
+
+      <!-- Project Companion (formerly Ayano) -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER}}}
+            <span class="soon-status {{tryState}}"><i></i>{{status}}</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Coming soon</span>
+            <h3>PROJECT - COMPANION</h3>
+            <p class="soon-text">A 2D virtual character that will live beside this site: a face and a voice for the AI, and one day a companion that looks after the smart home. Today she can already wake up in the corner of the page.</p>
+            <ul class="stack-list" size="pt:2">
+              <li>a Live2D Cubism model, drawn on PixiJS</li>
+              <li>breathes, blinks and glances around by herself</li>
+              <li>next: speaks with the AI of this site</li>
+              <li>next: talks to the smart home</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>Cubism</span>
+              <span>Live2D</span>
+              <span>PixiJS</span>
+            </div>
+            <div class="soon-try" flex="a:middle wrap" size="pt:3">
+              <div size="p:1"><button type="button" button="{{tryButton}}" class="{{tryClass}}" onclick="PagesProject.toggle()"><i class="bx {{tryIcon}}"></i>&nbsp; {{tryLabel}}</button></div>
+              <div size="p:1"><span class="whisper">{{tryNote}}</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Federated Relic Registry (Reliquary) -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER_RELIQUARY}}}
+            <span class="soon-status on"><i></i>Active Development</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Reliquary</span>
+            <h3>PROJECT - FEDERATED RELIC REGISTRY</h3>
+            <p class="soon-text">A home for the snapshots of Rune relics, without one central registry to trust or to keep alive. Every registry is a fork that holds its own list of relics and points to the others, so they reach each other peer to peer, as a federation.</p>
+            <ul class="stack-list" size="pt:2">
+              <li>a relic is a runite packed as one file (<code>cast.rune</code>)</li>
+              <li>a registry is a repository: <code>relic.json</code> lists its relics, <code>nexus.json</code> its peers</li>
+              <li>no central server: forks connect the registries to each other</li>
+              <li>next: every snapshot sealed by its hash, so a copy can be trusted from any peer</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>Rune</span>
+              <span>PHP</span>
+              <span>Federation</span>
+              <span>Peer to peer</span>
+            </div>
+            <div class="soon-try" flex="a:middle wrap" size="pt:3">
+              <div size="p:1"><a button="light" href="https://github.com/devneet-id/reliquary" target="_blank" rel="noopener"><i class="bx bxl-github"></i>&nbsp; devneet-id/reliquary <i class="bx bx-link-external arrow"></i></a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PROJECT - MINI FRAMEWORK SERIES -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER_EXURA}}}
+            <span class="soon-status on"><i></i>Active Development</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Exura series</span>
+            <h3>PROJECT - MINI FRAMEWORK SERIES</h3>
+            <p class="soon-text">What modern frameworks give, CSS, JavaScript and PHP, made super light. Three small pieces, one focus each, so a website needs no heavy runtime and no build step in the browser. This site runs on all three.</p>
+            <ul class="stack-list" size="pt:2">
+              <li><strong>ExuraCSS</strong>: style as attributes (<code>flex</code>, <code>size</code>), dark mode in one attribute with balanced colors</li>
+              <li><strong>ExuraJS</strong>: a module is a tag, with state, effect, store, render and router</li>
+              <li><strong>ExuraPHP</strong>: a route is a function that answers JSON</li>
+              <li>next: the core of each piece complete, then 1.0.0</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>PHP</span>
+              <span>Lightweight</span>
+            </div>
+            <div class="soon-try" flex="a:middle wrap" size="pt:3">
+              <div size="p:1"><a button="light" href="https://github.com/devneet-id/exura" target="_blank" rel="noopener"><i class="bx bxl-github"></i>&nbsp; devneet-id/exura <i class="bx bx-link-external arrow"></i></a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PROJECT - AIO CORE SYSTEM -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER_RUNE}}}
+            <span class="soon-status on"><i></i>Active Development</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Rune</span>
+            <h3>PROJECT - AIO CORE SYSTEM</h3>
+            <p class="soon-text">A lore-driven, modular concept beneath PHP: one paradigm for everything, from a small command to a whole app. Rune does not dictate the work, it responds to it. An app carved with runes is a runite, and this site is shaped by three of them.</p>
+            <ul class="stack-list" size="pt:2">
+              <li>one paradigm for every rune: <em>Ether · Essence · Entity · Manifest · Phantasm</em></li>
+              <li>ten origin runes: Aether, Chanter, Cipher, Crafter, Forger, Keeper, Minister, Specter, Weaver, Whisper</li>
+              <li>runites for the terminal, Liberation for runes made by anyone, Reliquary to share them</li>
+              <li>next: Altar, the web interface of Rune, built with Exura</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>PHP</span>
+              <span>Modular</span>
+              <span>Lore-driven</span>
+              <span>CLI</span>
+            </div>
+            <div class="soon-try" flex="a:middle wrap" size="pt:3">
+              <div size="p:1"><a button="light" href="https://github.com/devneet-id/rune" target="_blank" rel="noopener"><i class="bx bxl-github"></i>&nbsp; devneet-id/rune <i class="bx bx-link-external arrow"></i></a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PROJECT - BLANK 2 (a template: fill in the name, text, list and tags) -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER_BLANK}}}
+            <span class="soon-status"><i></i>Planned</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Blank</span>
+            <h3>PROJECT - BLANK 2</h3>
+            <p class="soon-text">A new project is on its way. The details land here soon.</p>
+            <ul class="stack-list" size="pt:2">
+              <li>to be announced</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>Soon</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PROJECT - BLANK (a template: fill in the name, text, list and tags) -->
+      <div size="p:2">
+        <article class="panel soon-project" flex="d:column" md:flex="d:row">
+          <div class="soon-cover" md:size="w:2/5">
+            {{{COVER_BLANK}}}
+            <span class="soon-status"><i></i>Planned</span>
+          </div>
+          <div class="soon-body" size="p:4" md:size="w:expand">
+            <span class="label">Blank</span>
+            <h3>PROJECT - BLANK</h3>
+            <p class="soon-text">A new project is on its way. The details land here soon.</p>
+            <ul class="stack-list" size="pt:2">
+              <li>to be announced</li>
+            </ul>
+            <div class="promo-tags" flex="wrap" size="pt:2">
+              <span>Soon</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </exura-project>
+
+  <!-- PagesCompanion · on every public page while the experiment is on: the character at the bottom left
+       its scripts (PixiJS, Cubism, pixi-live2d-display) are loaded only then -->
+  <exura-companion>
+    <div class="companion" id="companion" aria-hidden="true">
+      <canvas id="companion-model"></canvas>
+    </div>
+  </exura-companion>
+
+  <!-- PagesPromo · a coming-soon card at the bottom left, shown after the page loads;
+       on the home only, 30 s after the load; closed once (✕) it stays closed for the tab (sessionStorage) -->
+  <exura-promo>
+    <aside class="promo panel" id="promo" aria-label="Coming soon: Project Companion" hidden>
+      <button type="button" class="promo-close" onclick="PagesPromo.close()" aria-label="Close" title="Close"><i class="bx bx-x"></i></button>
+      <a class="promo-link" href="/project" flex="a:stretch">
+        <!-- <div class="promo-cover" flex="d:column j:center a:middle">
+          <i class="bx bx-bot"></i>
+          <span>Coming soon</span>
+        </div> -->
+        <div class="promo-cover">
+          <img src="./assets/coming-soon.png" width="100%">
+        </div>
+        <div class="promo-body" flex="d:column j:center">
+          <span class="label">Coming soon</span>
+          <strong class="promo-title">PROJECT - COMPANION</strong>
+          <p>A 2D virtual character that gives the AI a face and a voice: talk to it, and it looks after your smart home.</p>
+          <div class="promo-tags" flex="wrap">
+            <span>Cubism</span>
+            <span>Live2D</span>
+          </div>
+        </div>
+      </a>
+    </aside>
+  </exura-promo>
+
+  <!-- PagesChat · on every public page: ask the AI about Anwar (POST /api/ai)
+       not rendered by ExuraJS: the input keeps its focus, the turns are kept in sessionStorage -->
+  <exura-chat>
+    <div class="chat">
+      <section class="chat-panel panel" id="chat-panel" role="dialog" aria-label="Ask AI about Anwar" hidden>
+        <header class="chat-head" flex="j:between a:middle">
+          <div flex="a:middle">
+            <span class="chat-avatar"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z"/><path d="M19 15.5c.25 1.9 1.1 2.75 3 3-1.9.25-2.75 1.1-3 3-.25-1.9-1.1-2.75-3-3 1.9-.25 2.75-1.1 3-3Z"/></svg></span>
+            <div size="ps:2">
+              <strong>Ask AI</strong>
+              <small>about Anwar · answers may be wrong</small>
+            </div>
+          </div>
+          <div flex="a:middle">
+            <button type="button" class="chat-icon" onclick="PagesChat.toggle(false)" title="Close" aria-label="Close"><i class="bx bx-x"></i></button>
+          </div>
+        </header>
+
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+
+        <div class="chat-hints" id="chat-hints" flex="wrap">
+          <div size="p:1"><button type="button" onclick="PagesChat.ask(this.textContent)">Who is Anwar?</button></div>
+          <div size="p:1"><button type="button" onclick="PagesChat.ask(this.textContent)">What are his skills?</button></div>
+          <div size="p:1"><button type="button" onclick="PagesChat.ask(this.textContent)">How can I contact him?</button></div>
+        </div>
+
+        <form class="chat-form" flex="a:middle" onsubmit="PagesChat.send(event)">
+          <input type="text" id="chat-input" name="message" maxlength="500" placeholder="Ask anything about Anwar…" autocomplete="off">
+          <div size="ps:2"><button type="submit" class="chat-send" aria-label="Send"><i class="bx bx-up-arrow-alt"></i></button></div>
+        </form>
+      </section>
+
+      <button type="button" class="chat-fab" id="chat-fab" onclick="PagesChat.toggle()" aria-label="Ask AI about Anwar" aria-expanded="false">
+        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z"/><path d="M19 15.5c.25 1.9 1.1 2.75 3 3-1.9.25-2.75 1.1-3 3-.25-1.9-1.1-2.75-3-3 1.9-.25 2.75-1.1 3-3Z"/></svg>
+        <span class="chat-fab-label">Ask AI</span>
+      </button>
+    </div>
+  </exura-chat>
+
+  <!-- PagesLogin · /login (guests only) -->
+  <exura-login>
+    <section id="login" class="panel" size="p:4">
+      <!-- <span class="brand-mark">A</span> -->
+      <img class="brand-mark" src="/favicon.ico" alt="icon">
+      <h2 size="mt:3">Sign in</h2>
+      <p class="dim" size="mb:3">Content management for anwarachilles.</p>
+
+      <form flex="d:column" onsubmit="PagesLogin.submit(event)">
+        <label flex="d:column">
+          <span class="label">Password</span>
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <div size="pt:2">
+          <button type="submit" button="light" size="w:full">Login</button>
+        </div>
+      </form>
+
+      <p class="notice {{tone}}">{{notice}}</p>
+    </section>
+  </exura-login>
+
+</exura-pages>
+
+
+<!-- DASHBOARD · the private side: /dashboard/* (logged in only)
+     <exura-dashboard> only loads its modules, each module routes itself -->
+<exura-dashboard>
+
+  <!-- layout: the nav on top (phone), on the side from md -->
+  <div flex="wrap" size="w:full">
+    <div size="w:full" md:size="w:1/4" xl:size="w:1/5">
+      <!-- DashboardNav: a bar on top (phone), a sidebar from md; its look is .side in index.css -->
+      <exura-dashboard-nav>
+        <aside class="side">
+          <a class="brand" href="/dashboard" aria-label="Dashboard">
+            <!-- <span class="brand-mark">A</span> -->
+            <img class="brand-mark" src="/favicon.ico" alt="icon">
+            <span class="brand-name">Anwar Achilles</span>
+          </a>
+
+          <ul class="side-menu">
+            <li class="side-caption">Content</li>
+            <li><a href="/dashboard" class="{{home}}"><i class="bx bx-grid-alt glyph"></i><span>Home</span></a></li>
+            <li><a href="/dashboard/bio" class="{{bio}}"><i class="bx bx-id-card glyph"></i><span>Bio</span></a></li>
+            <li><a href="/dashboard/career" class="{{career}}"><i class="bx bx-briefcase glyph"></i><span>Career</span></a></li>
+            <li><a href="/dashboard/item" class="{{item}}"><i class="bx bx-category glyph"></i><span>Item</span></a></li>
+          </ul>
+
+          <ul class="side-end">
+            <li><a href="/" title="Back to site"><i class="bx bx-arrow-back glyph"></i><span>Back to site</span></a></li>
+            <li><button type="button" title="Logout" onclick="logout()"><i class="bx bx-log-out glyph"></i><span>Logout</span></button></li>
+          </ul>
+        </aside>
+      </exura-dashboard-nav>
+    </div>
+    <div size="w:full" md:size="w:expand">
+      <div container>
+        <!-- DashboardHome · /dashboard   nothing is asked on arrival: every check is a button -->
+        <exura-dashboard-home>
+          <section id="dashboard-home" size="p:3">
+            <header class="page-head" size="pb:2">
+              <span class="eyebrow">Dashboard</span>
+              <h2>Home</h2>
+            </header>
+  
+            <div flex="d:column" md:flex="d:row">
+              <div size="p:2" md:size="w:expand">
+                <article class="panel" size="p:3 h:full">
+                  <span class="label">Access</span>
+                  <h3>Admin</h3>
+                  <p>one password, kept as a hash in the env ADMIN_PASSWORD_HASH</p>
+                </article>
+              </div>
+
+              <div size="p:2" md:size="w:expand">
+                <article class="panel" size="p:3 h:full">
+                  <span class="label">Session</span>
+                  <h3 class="mono countdown">{{countdown}}</h3>
+                  <p>left in sessionStorage, until this tab is closed</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- the schema of Neon: Check reads it, Generate creates and upgrades what is missing -->
+            <div size="p:2">
+              <article class="panel" size="p:3">
+                <span class="label">Database · Neon</span>
+                <ul class="tables" list="dir:y ring:y" size="mt:2">{{{tables}}}</ul>
+                <div flex="a:middle wrap" size="pt:1">
+                  <div size="p:1"><button button="none" class="ghost" onclick="DashboardHome.schema()">Check schema</button></div>
+                  <div size="p:1"><button button="light" onclick="DashboardHome.generate()">Generate schema</button></div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </exura-dashboard-home>
+      
+        <!-- DashboardBio · /dashboard/bio   (Neon · table bio) -->
+        <exura-bio>
+          <section id="bio" size="p:3">
+            <header class="page-head" size="pb:2">
+              <span class="eyebrow">Content</span>
+              <h2>Bio</h2>
+              <p class="whisper">{{state}} · Neon · table bio{{updated}}</p>
+            </header>
+      
+            <div size="p:2">
+            <form class="panel" size="p:3" onsubmit="DashboardBio.save(event)">
+              <div flex="d:column">
+                <label flex="d:column" size="p:2">
+                  <span class="label">Full name *</span>
+                  <input type="text" name="name" value="{{name}}" maxlength="100" required>
+                </label>
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Alias</span>
+                    <input type="text" name="alias" value="{{alias}}" maxlength="60">
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Profession</span>
+                    <input type="text" name="profession" value="{{profession}}" maxlength="100">
+                  </label>
+                </div>
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Domicile</span>
+                    <input type="text" name="domicile" value="{{domicile}}" maxlength="100">
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Date of birth</span>
+                    <input type="date" name="birth" value="{{birth}}">
+                  </label>
+                </div>
+              </div>
+      
+              <div flex="a:middle wrap" size="pt:2">
+                <div size="p:1"><button type="submit" button="light">{{action}}</button></div>
+                <div size="p:1" misc="{{deletable}}"><button type="button" button="none" class="ghost" onclick="DashboardBio.remove()">Delete</button></div>
+              </div>
+            </form>
+            </div>
+          </section>
+        </exura-bio>
+  
+        <!-- DashboardCareer · /dashboard/career   (Neon · table career) -->
+        <exura-career>
+          <section id="career" size="p:3">
+            <header class="page-head" size="pb:2">
+              <span class="eyebrow">Content</span>
+              <h2>Career</h2>
+              <p class="whisper">{{count}} · Neon · table career</p>
+            </header>
+  
+            <div size="p:2">
+            <form class="panel" size="p:3" onsubmit="DashboardCareer.save(event)">
+              <span class="label">{{mode}}</span>
+              <div flex="d:column" size="mt:1">
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Position *</span>
+                    <input type="text" name="title" value="{{title}}" maxlength="100" placeholder="Software Engineer" required>
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Company *</span>
+                    <input type="text" name="company" value="{{company}}" maxlength="100" placeholder="PT. Company" required>
+                  </label>
+                </div>
+                <div flex="d:column" size="p:2">
+                  <span class="label">Skills (picked from Item · Skill)</span>
+                  <div class="picks" flex="wrap">{{{picks}}}</div>
+                </div>
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Start *</span>
+                    <input type="month" name="start" value="{{start}}" required>
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">End (empty = Current)</span>
+                    <input type="month" name="end" value="{{end}}">
+                  </label>
+                </div>
+                <label flex="d:column" size="p:2">
+                  <span class="label">Duties (one per line)</span>
+                  <textarea name="duties" rows="4" maxlength="3000" placeholder="Maintenance&#10;Development&#10;Deployment">{{duties}}</textarea>
+                </label>
+              </div>
+  
+              <div flex="a:middle wrap" size="pt:2">
+                <div size="p:1"><button type="submit" button="light">{{action}}</button></div>
+                <div size="p:1" misc="{{cancelable}}"><button type="button" button="none" class="ghost" onclick="DashboardCareer.cancel()">Cancel</button></div>
+              </div>
+            </form>
+            </div>
+
+            <!-- the list, newest first -->
+            <div size="p:2">{{{list}}}</div>
+          </section>
+        </exura-career>
+  
+        <!-- DashboardItem · /dashboard/item   (Neon · table item: skill, follow) -->
+        <exura-item>
+          <section id="item" size="p:3">
+            <header class="page-head" size="pb:2">
+              <span class="eyebrow">Content</span>
+              <h2>Item</h2>
+              <p class="whisper">{{count}} · Neon · table item</p>
+            </header>
+  
+            <div size="p:2">
+            <form class="panel" size="p:3" onsubmit="DashboardItem.save(event)">
+              <span class="label">{{mode}}</span>
+              <div flex="d:column" size="mt:1">
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Category *</span>
+                    <select name="category" required>
+                      <option value="skill" {{skill}}>Skill</option>
+                      <option value="follow" {{follow}}>Follow</option>
+                    </select>
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Name *</span>
+                    <input type="text" name="name" value="{{name}}" maxlength="100" placeholder="PHP · GitHub" required>
+                  </label>
+                </div>
+                <div flex="d:column" md:flex="d:row">
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Link</span>
+                    <input type="text" name="link" value="{{link}}" maxlength="300" placeholder="https://github.com/anwar-achilles">
+                  </label>
+                  <label flex="d:column" size="p:2" md:size="w:expand">
+                    <span class="label">Icon (pick, a name or an image URL)</span>
+                    <div flex="a:middle">
+                      <input type="text" name="icon" value="{{icon}}" maxlength="300" placeholder="github or https://…/github.svg">
+                      <div size="ps:2"><button type="button" button="none" class="ghost" onclick="IconPicker.open()" misc="ws:nowrap"><i class="bx bx-search"></i> Pick</button></div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+  
+              <div flex="a:middle wrap" size="pt:2">
+                <div size="p:1"><button type="submit" button="light">{{action}}</button></div>
+                <div size="p:1" misc="{{cancelable}}"><button type="button" button="none" class="ghost" onclick="DashboardItem.cancel()">Cancel</button></div>
+              </div>
+            </form>
+            </div>
+
+            <!-- the list: one table, by category -->
+            <div size="p:2">{{{list}}}</div>
+          </section>
+        </exura-item>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- IconPicker: Simple Icons (simpleicons.org) in a modal, opened by Item · Pick
+       the search box stays outside the module, so typing never loses its focus to a render -->
+  <dialog id="icon-picker" class="picker" onclick="if (event.target === this) IconPicker.close()">
+    <header flex="j:between a:middle">
+      <span class="label">Simple Icons · simpleicons.org</span>
+      <button type="button" button="none" class="ghost" onclick="IconPicker.close()" aria-label="Close"><i class="bx bx-x"></i></button>
+    </header>
+    <input type="search" id="icon-search" placeholder="Search: github, php, laravel…" autocomplete="off" oninput="IconPicker.search(this.value)">
+    <exura-icon-picker>
+      <p class="whisper">{{status}}</p>
+      <div class="picker-grid">{{{results}}}</div>
+    </exura-icon-picker>
+  </dialog>
+
+</exura-dashboard>

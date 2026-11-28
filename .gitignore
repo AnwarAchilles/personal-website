@@ -1,7 +1,6 @@
 # rune (sentinel)
 vendor/
 .echoes/
-src/
 # /rune
 .vercel
 .env
