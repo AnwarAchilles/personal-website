@@ -5,3 +5,4 @@ router.php
 .env
 .env.local
 .env.password
+CLAUDE.md
