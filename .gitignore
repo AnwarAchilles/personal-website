@@ -8,3 +8,4 @@ src/
 .env.local
 .env.password
 public/index.html
+api/index.php
