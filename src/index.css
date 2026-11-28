@@ -134,7 +134,7 @@ code,
   inset: 0;
   transform-origin: 50% 40%;
   will-change: transform;
-  animation: background-zoom 40s ease-in-out infinite alternate;
+  animation: background-zoom 60s ease-in-out infinite alternate;
   background:
     radial-gradient(60% 45% at 50% -5%, rgba(198, 242, 94, 0.12), transparent 70%),
     linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.78) 45%, rgba(9, 9, 11, 0.94) 100%),
@@ -144,7 +144,7 @@ code,
 
 @keyframes background-zoom {
   from { transform: scale(1) translate(0, 0); }
-  to { transform: scale(1.35) translate(-2%, 1.5%); }
+  to { transform: scale(1.2) translate(-1%, 1%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -347,6 +347,14 @@ a.glass:hover {
   background: linear-gradient(180deg, #ffffff, #e4e4e7);
   border: 1px solid #ffffff;
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 6px 20px -6px rgba(255, 255, 255, 0.35);
+}
+
+/* the text stays dark on hover and focus (a:hover would make it inherit the white of the page) */
+[button="light"]:hover,
+[button="light"]:focus,
+[button="light"]:focus-visible,
+[button="light"]:active {
+  color: var(--bg);
 }
 
 [button="light"]:hover {
@@ -1547,7 +1555,9 @@ pre.stack-tree span {
 .stack-list li::before {
   content: '';
   position: absolute;
-  top: 0.85em;
+  /* in the middle of the first line */
+  top: 1.05em;
+  top: calc(0.3rem + 0.5lh - 2.5px);
   left: 0;
   width: 5px;
   height: 5px;
