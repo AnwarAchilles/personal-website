@@ -134,7 +134,7 @@ code,
   inset: 0;
   transform-origin: 50% 40%;
   will-change: transform;
-  animation: background-zoom 90s ease-in-out infinite alternate;
+  animation: background-zoom 40s ease-in-out infinite alternate;
   background:
     radial-gradient(60% 45% at 50% -5%, rgba(198, 242, 94, 0.12), transparent 70%),
     linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.78) 45%, rgba(9, 9, 11, 0.94) 100%),
@@ -143,8 +143,8 @@ code,
 }
 
 @keyframes background-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.15); }
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.35) translate(-2%, 1.5%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
