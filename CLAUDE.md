@@ -38,3 +38,7 @@ git add src .gitignore
 
 If `src/` is locked and missing, restore it from the relic: `php cast reliquary --relic-runite --yes`
 (it is packed with Windows paths like `src\index.html`; move them into `src/`).
+
+## Official logo
+
+Never crop or re-center `public/assets/brand/logo.png`: the off-center triangle is by design (see README.md, Official Logo). Smaller sizes are only the whole canvas resized.

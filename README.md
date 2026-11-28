@@ -300,3 +300,9 @@ php cast reliquary --runite-relic                      # cast -> cast.rune
 **Built to create. Designed to evolve.**
 
 **ANWAR ACHILLES ©**
+
+---
+
+## Official Logo
+
+`public/assets/brand/logo.png` (1024 × 1024) is the official logo. **Never crop, re-center or re-frame it.** The triangle's size and place on the canvas are fixed: it is not perfectly centered, and that is by design, a flaw of its natural law. Every other size (`logo-128.png`, `apple-touch-icon.png`, `favicon.ico`) is only the whole canvas resized.
