@@ -6,4 +6,5 @@ src/
 .vercel
 .env
 .env.local
-.env.passwordpublic/index.html
+.env.password
+public/index.html
