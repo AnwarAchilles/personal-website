@@ -622,11 +622,9 @@ class PagesProject {
 
     Exura.store('project', {
       COVER: '<img src="/assets/projects/companion.png" alt="Project Companion" loading="lazy">',
-      // the picture of Reliquary is on its way: a blank cover until then
-      COVER_RELIQUARY: '<div class="soon-blank"><i class="bx bx-git-repo-forked"></i></div>',
-      // Exura and Rune: their logos on a blank cover until their pictures come
-      COVER_EXURA: '<div class="soon-blank"><img src="https://raw.githubusercontent.com/devneet-id/.github/refs/heads/main/design/mreazenith/exura/v1-logo.svg" alt="Exura"></div>',
-      COVER_RUNE: '<div class="soon-blank"><img src="https://raw.githubusercontent.com/devneet-id/.github/refs/heads/main/design/mreazenith/rune/v2-logo.svg" alt="Rune"></div>',
+      COVER_RELIQUARY: '<img src="/assets/projects/reliquary.png" alt="Reliquary" loading="lazy">',
+      COVER_EXURA: '<img src="/assets/projects/exura.png" alt="Exura" loading="lazy">',
+      COVER_RUNE: '<img src="/assets/projects/rune.png" alt="Rune" loading="lazy">',
       COVER_ORPHIC: '<img src="/assets/projects/orphic.png" alt="Orphic" loading="lazy">',
     });
 
